@@ -1,5 +1,5 @@
 /**
- * Star Wars: X-Wing Intercept - High fidelity Canvas Vector Renderers
+ * Starlance Intercept - canvas vector renderers (original ship designs)
  * Pure procedural drawing with zero external images.
  */
 
@@ -17,14 +17,14 @@ import {
 
 // Pilot squadron paint schemes
 export const SQUADRON_COLORS: Record<PilotCallsign, { stripe: string; glow: string; name: string }> = {
-  'red-five': { stripe: '#e84118', glow: '#ff3838', name: 'Red Five (Luke Skywalker)' },
-  'rogue-leader': { stripe: '#e67e22', glow: '#f39c12', name: 'Rogue Leader (Wedge)' },
-  'gold-leader': { stripe: '#f1c40f', glow: '#ffeaa7', name: 'Gold Leader (Y-Squad)' },
-  'phoenix-one': { stripe: '#9b59b6', glow: '#8e44ad', name: 'Phoenix Squadron (Hera)' },
+  'red-five': { stripe: '#e84118', glow: '#ff3838', name: 'Crimson One (Captain Rin)' },
+  'rogue-leader': { stripe: '#e67e22', glow: '#f39c12', name: 'Ember Lead (Jax)' },
+  'gold-leader': { stripe: '#f1c40f', glow: '#ffeaa7', name: 'Sunflare Lead (Mira)' },
+  'phoenix-one': { stripe: '#9b59b6', glow: '#8e44ad', name: 'Violet Wing (Sora)' },
 };
 
 /**
- * Render Player T-65 X-Wing Starfighter
+ * Render the player's Sparrow interceptor
  */
 export function drawXWing(
   ctx: CanvasRenderingContext2D,
@@ -40,7 +40,7 @@ export function drawXWing(
   const rollAngle = player.tilt * 0.15;
   ctx.rotate(rollAngle);
 
-  // Force Barrier / Deflector Shield Bubble
+  // Deflector shield bubble
   if (player.shieldAbilityActive) {
     const shieldPulse = Math.sin(Date.now() * 0.01) * 3;
     const shieldRadius = 38 + shieldPulse;
@@ -69,404 +69,207 @@ export function drawXWing(
     ctx.restore();
   }
 
-  // 1. Dual Engine Thruster Exhaust
+  // Original "Sparrow" interceptor: forward-swept wings, central spine, twin canards
   const flameLength = (Math.random() * 14 + 14) * (player.hyperLaserActive ? 1.5 : 1);
   const thrusterColor = player.hyperLaserActive ? '#00d2ff' : '#ff7b00';
   const glowColor = player.hyperLaserActive ? '#00ffff' : '#ff3300';
 
+  // Single central exhaust
   ctx.save();
   ctx.fillStyle = thrusterColor;
   ctx.shadowColor = glowColor;
   ctx.shadowBlur = 12;
-
-  [-15, 15].forEach(offX => {
-    ctx.beginPath();
-    ctx.moveTo(offX - 3.5, 16);
-    ctx.lineTo(offX + 3.5, 16);
-    ctx.lineTo(offX, 16 + flameLength);
-    ctx.closePath();
-    ctx.fill();
-
-    // Inner bright core
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.moveTo(offX - 1.5, 16);
-    ctx.lineTo(offX + 1.5, 16);
-    ctx.lineTo(offX, 16 + flameLength * 0.45);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = thrusterColor;
-  });
+  ctx.beginPath();
+  ctx.moveTo(-4, 16);
+  ctx.lineTo(0, 16 + flameLength);
+  ctx.lineTo(4, 16);
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 
-  // 2. S-FOILS (Four wings in X formation)
-  // When banking, one side compresses slightly (scaleX)
-  const leftWingSpan = 25 - player.tilt * 5;
-  const rightWingSpan = 25 + player.tilt * 5;
-
-  ctx.fillStyle = '#d5dae2';
-  ctx.strokeStyle = '#2c3e50';
-  ctx.lineWidth = 1.5;
-
-  // Left Top & Bottom S-Foils
+  // Forward-swept wings
+  ctx.fillStyle = '#cfd8dc';
+  ctx.strokeStyle = '#455a64';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(-4, -4);
-  ctx.lineTo(-leftWingSpan, -22);
-  ctx.lineTo(-leftWingSpan, -16);
-  ctx.lineTo(-4, 6);
+  ctx.moveTo(-4, 8);
+  ctx.lineTo(-26, -6);
+  ctx.lineTo(-24, 2);
+  ctx.lineTo(-6, 16);
+  ctx.closePath();
+  ctx.moveTo(4, 8);
+  ctx.lineTo(26, -6);
+  ctx.lineTo(24, 2);
+  ctx.lineTo(6, 16);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  ctx.beginPath();
-  ctx.moveTo(-4, 4);
-  ctx.lineTo(-leftWingSpan, 22);
-  ctx.lineTo(-leftWingSpan, 16);
-  ctx.lineTo(-4, -6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Right Top & Bottom S-Foils
-  ctx.beginPath();
-  ctx.moveTo(4, -4);
-  ctx.lineTo(rightWingSpan, -22);
-  ctx.lineTo(rightWingSpan, -16);
-  ctx.lineTo(4, 6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(4, 4);
-  ctx.lineTo(rightWingSpan, 22);
-  ctx.lineTo(rightWingSpan, 16);
-  ctx.lineTo(4, -6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // 3. Wingtip Taim & Bak KX9 Laser Cannons
-  ctx.fillStyle = '#576574';
-  // Left cannons
-  ctx.fillRect(-leftWingSpan - 1, -26, 3, 14);
-  ctx.fillRect(-leftWingSpan - 1, 14, 3, 14);
-  // Right cannons
-  ctx.fillRect(rightWingSpan - 2, -26, 3, 14);
-  ctx.fillRect(rightWingSpan - 2, 14, 3, 14);
-
-  // Cannon flash tips
-  ctx.fillStyle = '#ff4757';
-  ctx.fillRect(-leftWingSpan, -27, 1.5, 2);
-  ctx.fillRect(-leftWingSpan, 27, 1.5, 2);
-  ctx.fillRect(rightWingSpan - 1, -27, 1.5, 2);
-  ctx.fillRect(rightWingSpan - 1, 27, 1.5, 2);
-
-  // 4. Squadron Identification Stripes
+  // Squadron stripe on wing tips
   ctx.fillStyle = scheme.stripe;
-  ctx.fillRect(-leftWingSpan + 4, -20, 10, 2.5);
-  ctx.fillRect(-leftWingSpan + 4, 18, 10, 2.5);
-  ctx.fillRect(rightWingSpan - 14, -20, 10, 2.5);
-  ctx.fillRect(rightWingSpan - 14, 18, 10, 2.5);
+  ctx.fillRect(-26, -6, 4, 6);
+  ctx.fillRect(22, -6, 4, 6);
 
-  // 5. Fuselage (Central Incom Hull)
-  ctx.fillStyle = '#ecf0f1';
+  // Twin canards near the nose
+  ctx.fillStyle = '#90a4ae';
   ctx.beginPath();
-  ctx.moveTo(0, -28); // Sharp nose
-  ctx.lineTo(8, 18);
-  ctx.lineTo(-8, 18);
+  ctx.moveTo(-3, -14);
+  ctx.lineTo(-11, -8);
+  ctx.lineTo(-3, -9);
+  ctx.closePath();
+  ctx.moveTo(3, -14);
+  ctx.lineTo(11, -8);
+  ctx.lineTo(3, -9);
   ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = '#34495e';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
 
-  // Nose stripe
-  ctx.fillStyle = scheme.stripe;
+  // Central spine / fuselage
+  ctx.fillStyle = '#eceff1';
   ctx.beginPath();
   ctx.moveTo(0, -26);
-  ctx.lineTo(3.5, -8);
-  ctx.lineTo(-3.5, -8);
+  ctx.lineTo(5, -10);
+  ctx.lineTo(5, 16);
+  ctx.lineTo(-5, 16);
+  ctx.lineTo(-5, -10);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = scheme.stripe;
+  ctx.fillRect(-1, -4, 2, 16);
 
-  // 6. Cockpit Canopy (Dark with Cyan reflection)
-  ctx.fillStyle = '#1e272e';
-  ctx.fillRect(-3, -5, 6, 11);
+  // Canopy
   ctx.fillStyle = '#00d2d3';
-  ctx.fillRect(-1.5, -3, 3, 4);
+  ctx.beginPath();
+  ctx.ellipse(0, -8, 2.5, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
 
-  // 7. Astromech Droid Socket (R2-D2)
-  ctx.fillStyle = '#2980b9'; // Blue dome
+  // Co-pilot bot dome (rotating sensor)
+  ctx.fillStyle = '#f39c12';
   ctx.beginPath();
   ctx.arc(0, 8, 2.5, 0, Math.PI * 2);
   ctx.fill();
-  // R2 red eye sensor
-  ctx.fillStyle = '#e74c3c';
+  ctx.fillStyle = '#2c3e50';
   ctx.beginPath();
-  ctx.arc(Math.sin(player.r2Angle) * 1.2, 7.5, 0.8, 0, Math.PI * 2);
+  ctx.arc(Math.sin(player.botAngle) * 1.2, 7.5, 0.8, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.restore();
 }
 
 /**
- * Render Imperial TIE/ln Fighter (Standard)
+ * Render Raider Scout (crescent blade ship)
  */
 export function drawTieFighter(ctx: CanvasRenderingContext2D, enemy: EnemyFighter) {
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
-
-  // Wing panels
-  const panelW = 4;
-  const panelH = 20;
-
-  const drawHexPanel = (posX: number) => {
-    ctx.fillStyle = '#1c1e24';
-    ctx.strokeStyle = '#5a6275';
-    ctx.lineWidth = 1.5;
-
-    ctx.beginPath();
-    ctx.moveTo(posX, -panelH);
-    ctx.lineTo(posX + panelW, -panelH * 0.7);
-    ctx.lineTo(posX + panelW, panelH * 0.7);
-    ctx.lineTo(posX, panelH);
-    ctx.lineTo(posX - panelW, panelH * 0.7);
-    ctx.lineTo(posX - panelW, -panelH * 0.7);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Solar radiator struts
-    ctx.strokeStyle = '#383f4f';
-    ctx.beginPath();
-    ctx.moveTo(posX - panelW, 0);
-    ctx.lineTo(posX + panelW, 0);
-    ctx.moveTo(posX, -panelH);
-    ctx.lineTo(posX, panelH);
-    ctx.stroke();
-  };
-
-  drawHexPanel(-18);
-  drawHexPanel(18);
-
-  // Wing pylon struts
-  ctx.strokeStyle = '#7f8c8d';
-  ctx.lineWidth = 3;
+  // Crescent hull
+  ctx.fillStyle = '#7f1d1d';
+  ctx.strokeStyle = '#fca5a5';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(-16, 0);
-  ctx.lineTo(16, 0);
-  ctx.stroke();
-
-  // Central command pod
-  ctx.fillStyle = '#576574';
-  ctx.beginPath();
-  ctx.arc(0, 0, 9, 0, Math.PI * 2);
+  ctx.arc(0, -4, 18, Math.PI * 0.15, Math.PI * 0.85);
+  ctx.arc(0, -10, 14, Math.PI * 0.8, Math.PI * 0.2, true);
+  ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = '#222f3e';
-  ctx.lineWidth = 1.5;
   ctx.stroke();
-
-  // Viewport (Imperial Emerald Eye)
-  ctx.fillStyle = '#10ac84';
-  ctx.shadowColor = '#1dd1a1';
-  ctx.shadowBlur = 8;
+  // Core pod
+  ctx.fillStyle = '#1f2937';
   ctx.beginPath();
-  ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+  ctx.moveTo(0, 14);
+  ctx.lineTo(6, 2);
+  ctx.lineTo(0, -4);
+  ctx.lineTo(-6, 2);
+  ctx.closePath();
   ctx.fill();
-
+  ctx.fillStyle = '#f87171';
+  ctx.fillRect(-1.5, 3, 3, 5);
   ctx.restore();
 }
 
 /**
- * Render Imperial TIE Interceptor (Dagger wings, fast interceptor)
+ * Render Raider Lancer (three-fin arrowhead)
  */
 export function drawTieInterceptor(ctx: CanvasRenderingContext2D, enemy: EnemyFighter) {
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
-
-  // Dagger V-wings
-  const drawDaggerWing = (side: number) => {
-    ctx.fillStyle = '#15171c';
-    ctx.strokeStyle = '#4b5563';
-    ctx.lineWidth = 1.5;
-
+  ctx.fillStyle = '#4c1d95';
+  ctx.strokeStyle = '#c4b5fd';
+  ctx.lineWidth = 1.2;
+  for (const dx of [-12, 0, 12]) {
     ctx.beginPath();
-    ctx.moveTo(side * 18, 0);
-    ctx.lineTo(side * 24, -22); // Top dagger tip
-    ctx.lineTo(side * 14, -6);
-    ctx.lineTo(side * 14, 6);
-    ctx.lineTo(side * 24, 22);  // Bottom dagger tip
+    ctx.moveTo(dx, 18);
+    ctx.lineTo(dx + 4, -10);
+    ctx.lineTo(dx - 4, -10);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-
-    // Laser tip emitters
-    ctx.fillStyle = '#e74c3c';
-    ctx.fillRect(side * 24 - 1, -23, 2, 3);
-    ctx.fillRect(side * 24 - 1, 20, 2, 3);
-  };
-
-  drawDaggerWing(-1);
-  drawDaggerWing(1);
-
-  // Struts
-  ctx.strokeStyle = '#6b7280';
-  ctx.lineWidth = 3;
+  }
+  ctx.fillStyle = '#a78bfa';
+  ctx.fillRect(-14, -12, 28, 4);
+  ctx.fillStyle = '#ede9fe';
   ctx.beginPath();
-  ctx.moveTo(-14, 0);
-  ctx.lineTo(14, 0);
-  ctx.stroke();
-
-  // Cockpit
-  ctx.fillStyle = '#4b5563';
-  ctx.beginPath();
-  ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+  ctx.arc(0, 4, 3, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#1f2937';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Green menacing viewport
-  ctx.fillStyle = '#00ff88';
-  ctx.shadowColor = '#00ff88';
-  ctx.shadowBlur = 8;
-  ctx.beginPath();
-  ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-
   ctx.restore();
 }
 
 /**
- * Render Imperial TIE Bomber (Heavy twin hull)
+ * Render Raider Hauler (twin-pod bomber barge)
  */
 export function drawTieBomber(ctx: CanvasRenderingContext2D, enemy: EnemyFighter) {
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
-
-  // Angled bent wings
-  const drawBentWing = (side: number) => {
-    ctx.fillStyle = '#1e242b';
-    ctx.strokeStyle = '#52616f';
-    ctx.lineWidth = 1.5;
-
-    ctx.beginPath();
-    ctx.moveTo(side * 22, -18);
-    ctx.lineTo(side * 25, -12);
-    ctx.lineTo(side * 25, 12);
-    ctx.lineTo(side * 22, 18);
-    ctx.lineTo(side * 18, 14);
-    ctx.lineTo(side * 18, -14);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  };
-
-  drawBentWing(-1);
-  drawBentWing(1);
-
-  // Struts
-  ctx.strokeStyle = '#4a5568';
-  ctx.lineWidth = 4;
+  ctx.fillStyle = '#374151';
+  ctx.strokeStyle = '#9ca3af';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(-18, 0);
-  ctx.lineTo(18, 0);
+  ctx.roundRect(-20, -12, 12, 28, 6);
+  ctx.roundRect(8, -12, 12, 28, 6);
+  ctx.fill();
   ctx.stroke();
-
-  // Twin Fuselage: Left = Pilot Pod, Right = Ordnance Bay
-  // Left Pilot Pod
-  ctx.fillStyle = '#4a5568';
+  ctx.fillStyle = '#6b7280';
+  ctx.fillRect(-8, -2, 16, 8);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(-16, 10, 4, 4);
+  ctx.fillRect(12, 10, 4, 4);
+  ctx.fillStyle = '#f59e0b';
   ctx.beginPath();
-  ctx.arc(-7, 0, 8, 0, Math.PI * 2);
+  ctx.arc(0, 2, 2.5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#2d3748';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Pilot viewport
-  ctx.fillStyle = '#10ac84';
-  ctx.shadowColor = '#10ac84';
-  ctx.shadowBlur = 6;
-  ctx.beginPath();
-  ctx.arc(-7, 0, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Right Ordnance / Missile Pod
-  ctx.fillStyle = '#2d3748';
-  ctx.beginPath();
-  ctx.arc(7, 0, 8, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#1a202c';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Bomb Chute
-  ctx.fillStyle = '#e53e3e';
-  ctx.shadowColor = '#e53e3e';
-  ctx.shadowBlur = 6;
-  ctx.beginPath();
-  ctx.arc(7, 3, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
   ctx.restore();
 }
 
 /**
- * Render Darth Vader's TIE Advanced x1 (Boss unit)
+ * Render Raider Warlord (ring-winged command ship, boss)
  */
 export function drawTieAdvanced(ctx: CanvasRenderingContext2D, enemy: EnemyFighter) {
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
-
-  // Curved Bent Solar Wings
-  const drawVaderWing = (side: number) => {
-    ctx.fillStyle = '#111317';
-    ctx.strokeStyle = '#4b5563';
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(side * 28, -26);
-    ctx.lineTo(side * 34, -18);
-    ctx.lineTo(side * 34, 18);
-    ctx.lineTo(side * 28, 26);
-    ctx.lineTo(side * 22, 16);
-    ctx.lineTo(side * 22, -16);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Strut connection
-    ctx.strokeStyle = '#374151';
-    ctx.beginPath();
-    ctx.moveTo(side * 22, 0);
-    ctx.lineTo(side * 34, 0);
-    ctx.stroke();
-  };
-
-  drawVaderWing(-1);
-  drawVaderWing(1);
-
-  // Extended heavy pylon struts
-  ctx.strokeStyle = '#4b5563';
-  ctx.lineWidth = 4;
+  // Spinning outer ring
+  ctx.strokeStyle = '#b91c1c';
+  ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.moveTo(-22, 0);
-  ctx.lineTo(22, 0);
+  ctx.arc(0, 0, 24, 0, Math.PI * 2);
   ctx.stroke();
-
-  // Heavy Central Cockpit Pod
-  ctx.fillStyle = '#374151';
+  ctx.strokeStyle = '#fecaca';
+  ctx.lineWidth = 1.5;
+  const spin = Date.now() * 0.004;
+  for (let k = 0; k < 4; k++) {
+    const ang = spin + (k * Math.PI) / 2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang) * 10, Math.sin(ang) * 10);
+    ctx.lineTo(Math.cos(ang) * 24, Math.sin(ang) * 24);
+    ctx.stroke();
+  }
+  // Hull
+  ctx.fillStyle = '#1f2937';
   ctx.beginPath();
-  ctx.arc(0, 0, 13, 0, Math.PI * 2);
+  ctx.moveTo(0, 20);
+  ctx.lineTo(10, 0);
+  ctx.lineTo(0, -14);
+  ctx.lineTo(-10, 0);
+  ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = '#111827';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Menacing Crimson / Emerald Dual Core Viewport
   ctx.fillStyle = '#ef4444';
   ctx.shadowColor = '#ef4444';
   ctx.shadowBlur = 12;
@@ -503,7 +306,7 @@ export function drawLaser(ctx: CanvasRenderingContext2D, laser: LaserBeam) {
 }
 
 /**
- * Render Proton Torpedo (Magenta/Orange pulse missile)
+ * Render Plasma Torpedo (Magenta/Orange pulse missile)
  */
 export function drawTorpedo(ctx: CanvasRenderingContext2D, torpedo: ProtonTorpedo) {
   ctx.save();
@@ -631,7 +434,7 @@ export function drawShockwave(ctx: CanvasRenderingContext2D, sw: Shockwave) {
 }
 
 /**
- * Death Star Trench Rebel Targeting Computer Grid (Classic wireframe HUD overlay)
+ * Targeting computer grid (wireframe HUD overlay)
  */
 export function drawTargetingHUD(
   ctx: CanvasRenderingContext2D,

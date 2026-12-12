@@ -1,5 +1,5 @@
 /**
- * Star Wars: X-Wing Intercept - Web Audio Synthesizer
+ * Starlance Intercept - Web Audio Synthesizer
  * Generates all SFX procedurally with zero external asset files.
  */
 
@@ -34,7 +34,7 @@ class SoundController {
     return this.enabled;
   }
 
-  // Classic X-Wing Quad/Dual Red Laser Sound (exponential frequency sweep)
+  // Player twin laser sound (exponential frequency sweep)
   public laser(alternate: boolean = false) {
     if (!this.enabled || !this.ctx) return;
     try {
@@ -59,7 +59,7 @@ class SoundController {
     }
   }
 
-  // TIE Fighter Green Laser (higher pitch, tighter beam sound)
+  // Raider green laser (higher pitch, tighter beam sound)
   public tieLaser() {
     if (!this.enabled || !this.ctx) return;
     try {
@@ -81,7 +81,7 @@ class SoundController {
     } catch {}
   }
 
-  // Proton Torpedo Launch
+  // Plasma Torpedo Launch
   public protonTorpedo() {
     if (!this.enabled || !this.ctx) return;
     try {
@@ -167,8 +167,8 @@ class SoundController {
     } catch {}
   }
 
-  // Astromech (R2-D2) cute whistle / chirp
-  public r2Chirp() {
+  // Co-pilot bot whistle / chirp
+  public botChirp() {
     if (!this.enabled || !this.ctx) return;
     try {
       const now = this.ctx.currentTime;
@@ -274,18 +274,18 @@ class SoundController {
     } catch {}
   }
 
-  // Short Rebel victory motif
+  // Short victory motif (original)
   public victoryFanfare() {
     if (!this.enabled || !this.ctx) return;
     try {
       const now = this.ctx.currentTime;
-      // D4, D4, D4, G4, D5, C5, B4, A4, G5, D5
+      // Original victory motif: E4, A4, B4, C#5, E5
       const notes = [
-        { f: 293.66, d: 0.12, t: 0 },
-        { f: 293.66, d: 0.12, t: 0.14 },
-        { f: 293.66, d: 0.12, t: 0.28 },
-        { f: 392.00, d: 0.4,  t: 0.42 },
-        { f: 587.33, d: 0.4,  t: 0.85 },
+        { f: 329.63, d: 0.15, t: 0 },
+        { f: 440.00, d: 0.15, t: 0.16 },
+        { f: 493.88, d: 0.15, t: 0.32 },
+        { f: 554.37, d: 0.3,  t: 0.48 },
+        { f: 659.25, d: 0.5,  t: 0.8 },
       ];
       notes.forEach(({ f, d, t }) => {
         if (!this.ctx) return;

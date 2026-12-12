@@ -1,5 +1,5 @@
 /**
- * Star Wars X-Wing Intercept - Mission Start, Pause & Debriefing Modals
+ * Starlance Intercept - Mission Start, Pause & Debriefing Modals
  */
 
 import React from 'react';
@@ -21,33 +21,33 @@ import { PilotCallsign, Difficulty, GameStats, PilotProfile } from '../game/type
 export const PILOT_ROSTER: PilotProfile[] = [
   {
     id: 'red-five',
-    name: '紅五 (Red Five)',
-    callsign: 'Red Five',
-    pilotName: 'Luke Skywalker (天行者路克)',
+    name: '赤焰一號 (Crimson One)',
+    callsign: 'Crimson One',
+    pilotName: 'Captain Rin (凜隊長)',
     perk: '均衡作戰機體，標準護盾與能量雷射配備',
     color: '#e84118',
   },
   {
     id: 'rogue-leader',
-    name: '盜賊領袖 (Rogue Leader)',
-    callsign: 'Rogue Leader',
-    pilotName: 'Wedge Antilles (韋吉·安地列斯)',
+    name: '餘燼隊長 (Ember Lead)',
+    callsign: 'Ember Lead',
+    pilotName: 'Jax Morrow (傑克斯)',
     perk: '戰機巡航速度提高 20%，雷射射速冷卻加快',
     color: '#e67e22',
   },
   {
     id: 'gold-leader',
-    name: '金隊領袖 (Gold Leader)',
-    callsign: 'Gold Leader',
-    pilotName: 'Keyan Farlander (重型轟炸中隊)',
-    perk: '配備強化防護罩 (130% 護盾) 與 5 枚起始質子魚雷',
+    name: '日焰隊長 (Sunflare Lead)',
+    callsign: 'Sunflare Lead',
+    pilotName: 'Mira Vance (重型轟炸中隊)',
+    perk: '配備強化防護罩 (130% 護盾) 與 5 枚起始電漿魚雷',
     color: '#f1c40f',
   },
   {
     id: 'phoenix-one',
-    name: '鳳凰小隊 (Phoenix One)',
-    callsign: 'Phoenix One',
-    pilotName: 'Hera Syndulla (希拉·仙杜拉)',
+    name: '紫翼小隊 (Violet Wing)',
+    callsign: 'Violet Wing',
+    pilotName: 'Sora Lind (索拉)',
     perk: '機動回轉靈活，高閃避率與敏銳目標鎖定',
     color: '#9b59b6',
   },
@@ -76,16 +76,16 @@ export const StartModal: React.FC<StartModalProps> = ({
         {/* Title & Crest */}
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-950/60 border border-red-500/40 rounded-full text-[11px] font-tech text-red-400 uppercase tracking-widest mb-2 shadow-[0_0_10px_rgba(255,0,0,0.3)]">
-            <Crosshair className="w-3.5 h-3.5 animate-spin" /> 反抗軍同盟 星際攔截指令
+            <Crosshair className="w-3.5 h-3.5 animate-spin" /> 自由聯盟 星域攔截指令
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-widest text-yellow-300 font-display glow-yellow">
-            STAR WARS
+            STARLANCE
           </h1>
           <p className="text-sm sm:text-base font-bold text-red-400 tracking-[3px] font-display mt-0.5">
-            X-WING INTERCEPT (X翼攔截戰)
+            STARLANCE INTERCEPT (星槍攔截戰)
           </p>
           <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            帝國鈦戰機艦隊與達斯·維達正在突襲外環星區！鎖定S-Foils攻擊展開，阻截所有帝國侵入者。
+            掠奪者艦隊與首領「鐵棘」正在突襲外環星區！展開機翼進入攻擊模式，攔截所有入侵者。
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export const StartModal: React.FC<StartModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[10px]">
             <div>• <strong className="text-white">電腦移動</strong>: 方向鍵 / A, D (滑鼠直接拖曳)</div>
             <div>• <strong className="text-white">主砲射擊</strong>: 空白鍵 Space (或自動連射)</div>
-            <div>• <strong className="text-white">質子魚雷</strong>: 鍵盤 X / E (範圍震波爆炸)</div>
+            <div>• <strong className="text-white">電漿魚雷</strong>: 鍵盤 X / E (範圍震波爆炸)</div>
             <div>• <strong className="text-white">偏向護盾</strong>: 鍵盤 C / Shift (緊急過載修復)</div>
             <div className="col-span-full text-slate-400">• <strong className="text-cyan-300">手機/平板</strong>: 單指在螢幕滑動操控戰機，右下角按鈕施放魚雷與護盾</div>
           </div>
@@ -262,7 +262,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             MISSION FAILED
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            護盾耗盡，X翼戰機於戰區被摧毀！
+            護盾耗盡，星槍戰機於戰區被摧毀！
           </p>
         </div>
 
@@ -289,7 +289,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             <div className="text-cyan-400 font-bold text-base mt-0.5">WAVE {stats.wave}</div>
           </div>
           <div className="p-2.5 bg-slate-950/60 border border-slate-800/80 rounded-lg">
-            <div className="text-slate-400 text-[10px]">擊落帝國戰機 (TIES DESTROYED)</div>
+            <div className="text-slate-400 text-[10px]">擊落敵機 (RAIDERS DESTROYED)</div>
             <div className="text-red-400 font-bold text-base mt-0.5">{stats.kills} 架</div>
           </div>
           <div className="p-2.5 bg-slate-950/60 border border-slate-800/80 rounded-lg">

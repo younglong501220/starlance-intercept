@@ -1,5 +1,5 @@
 /**
- * Star Wars: X-Wing Intercept - Main Application Container
+ * Starlance Intercept - Main Application Container
  */
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';

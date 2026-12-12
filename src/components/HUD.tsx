@@ -1,5 +1,5 @@
 /**
- * Star Wars X-Wing Intercept - Cockpit Tactical HUD
+ * Starlance Intercept - Cockpit Tactical HUD
  */
 
 import React from 'react';
@@ -72,7 +72,7 @@ export const HUD: React.FC<HUDProps> = ({
         {/* Center: Wave & Sector Display */}
         <div className="hidden sm:flex flex-col items-center bg-slate-950/70 border border-cyan-500/40 rounded-lg px-4 py-1.5 backdrop-blur-md">
           <span className="text-[9px] tracking-[3px] text-cyan-400 font-tech uppercase">
-            REBEL PATROL SECTOR
+            FRONTIER PATROL SECTOR
           </span>
           <span className="text-sm font-bold text-cyan-200 tracking-widest font-display">
             WAVE 0{stats.wave}
@@ -166,7 +166,7 @@ export const HUD: React.FC<HUDProps> = ({
         <div className="hidden md:flex flex-col text-[11px] font-tech text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-lg p-2 backdrop-blur-sm">
           <div><span className="text-cyan-400 font-bold">A / D / ← →</span> : 機動飛行</div>
           <div><span className="text-yellow-400 font-bold">SPACE</span> : 四聯裝雷射發射</div>
-          <div><span className="text-pink-400 font-bold">X / E</span> : 質子魚雷 (剩餘 {stats.torpedoes})</div>
+          <div><span className="text-pink-400 font-bold">X / E</span> : 電漿魚雷 (剩餘 {stats.torpedoes})</div>
           <div><span className="text-emerald-400 font-bold">C / SHIFT</span> : 偏向護盾過載防護</div>
         </div>
 
@@ -181,7 +181,7 @@ export const HUD: React.FC<HUDProps> = ({
             <span className="text-[9px] font-tech font-bold mt-0.5">SHIELD</span>
           </button>
 
-          {/* Proton Torpedo Button */}
+          {/* Plasma Torpedo Button */}
           <button
             onClick={onFireTorpedo}
             disabled={stats.torpedoes <= 0}

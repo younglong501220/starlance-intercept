@@ -1,5 +1,5 @@
 /**
- * Data structures and types for Star Wars: X-Wing Intercept
+ * Data structures and types for Starlance Intercept
  */
 
 export type PilotCallsign = 'red-five' | 'rogue-leader' | 'gold-leader' | 'phoenix-one';
@@ -13,7 +13,7 @@ export interface PilotProfile {
   color: string;
 }
 
-export type Difficulty = 'cadet' | 'veteran' | 'jedi';
+export type Difficulty = 'cadet' | 'veteran' | 'ace';
 
 export interface Star {
   x: number;
@@ -33,7 +33,7 @@ export interface PlayerFighter {
   speed: number;
   tilt: number; // Banking angle (-1 to 1)
   sFoilAngle: number; // 0 (closed) to 1 (fully locked in attack position)
-  r2Angle: number;
+  botAngle: number;
   fireCooldown: number;
   cooldownLimit: number;
   torpedoCooldown: number;

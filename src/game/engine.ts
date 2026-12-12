@@ -1,5 +1,5 @@
 /**
- * Star Wars: X-Wing Intercept - Core Game Engine
+ * Starlance Intercept - Core Game Engine
  * Manages game loop, physics, collisions, wave progression, and inputs.
  */
 
@@ -139,7 +139,7 @@ export class GameEngine {
       speed: 7,
       tilt: 0,
       sFoilAngle: 1,
-      r2Angle: 0,
+      botAngle: 0,
       fireCooldown: 0,
       cooldownLimit: 12,
       torpedoCooldown: 0,
@@ -234,7 +234,7 @@ export class GameEngine {
     this.lastTime = performance.now();
 
     sound.init();
-    sound.r2Chirp();
+    sound.botChirp();
 
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId);
@@ -275,11 +275,11 @@ export class GameEngine {
     this.warpTimer = 75; // frames of warp speed
     sound.hyperspace();
 
-    let waveTitle = `WAVE ${waveNum}: TIE PATROL INTERCEPT`;
-    if (waveNum === 2) waveTitle = `WAVE 2: TIE INTERCEPTOR FLOTILLA`;
+    let waveTitle = `WAVE ${waveNum}: RAIDER PATROL INTERCEPT`;
+    if (waveNum === 2) waveTitle = `WAVE 2: RAIDER LANCER FLOTILLA`;
     if (waveNum === 3) waveTitle = `WAVE 3: ASTEROID BELT AMBUSH`;
-    if (waveNum === 4) waveTitle = `WAVE 4: IMPERIAL BOMBER RUN`;
-    if (waveNum === 5) waveTitle = `WAVE 5: WARNING! DARTH VADER TIE ADVANCED`;
+    if (waveNum === 4) waveTitle = `WAVE 4: RAIDER HAULER BOMBING RUN`;
+    if (waveNum === 5) waveTitle = `WAVE 5: WARNING! WARLORD IRONTHORN`;
     if (waveNum > 5) waveTitle = `WAVE ${waveNum}: SECTOR HEAVY COMBAT`;
 
     this.callbacks.onWaveAnnouncement(waveNum, waveTitle);
@@ -390,7 +390,7 @@ export class GameEngine {
     this.stats.shield = Math.min(this.stats.maxShield, this.stats.shield + 20);
 
     sound.shieldActivate();
-    sound.r2Chirp();
+    sound.botChirp();
     this.callbacks.onStatsChange({ ...this.stats });
   }
 
@@ -404,7 +404,7 @@ export class GameEngine {
     let isBoss = false;
 
     if (this.waveNumber === 5 && this.waveTotalSpawned === 0) {
-      // Darth Vader TIE Advanced Boss
+      // Warlord Ironthorn boss
       type = 'tie_advanced';
       hp = 45;
       scoreVal = 2500;
@@ -596,8 +596,8 @@ export class GameEngine {
     this.player.x = Math.max(halfW, Math.min(this.width - halfW, this.player.x));
     this.player.y = Math.max(this.height * 0.35, Math.min(this.height - 45, this.player.y));
 
-    // R2 head turning animation
-    this.player.r2Angle += 0.05;
+    // Co-pilot bot sensor animation
+    this.player.botAngle += 0.05;
 
     // Cooldown timers
     if (this.player.fireCooldown > 0) this.player.fireCooldown--;
@@ -684,7 +684,7 @@ export class GameEngine {
       }
     }
 
-    // 7. Proton Torpedoes
+    // 7. Plasma Torpedoes
     for (let i = this.torpedoes.length - 1; i >= 0; i--) {
       const torp = this.torpedoes[i];
       // Home in on target enemy if still alive
@@ -1047,7 +1047,7 @@ export class GameEngine {
       }
     });
 
-    // Player X-Wing
+    // Player Sparrow interceptor
     if (this.isRunning && this.stats.shield > 0) {
       drawXWing(this.ctx, this.player, this.pilot);
     }
